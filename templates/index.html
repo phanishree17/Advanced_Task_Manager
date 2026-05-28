@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Task Manager</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+
+        <h1>
+            <i class="fa-solid fa-list-check"></i>
+            Advanced Task Manager
+        </h1>
+
+        <p>
+            Organize your daily tasks professionally 🚀
+        </p>
+
+    </div>
+
+    <div class="top-bar">
+
+        <input type="text"
+               id="searchInput"
+               placeholder="🔍 Search tasks...">
+
+        <button class="dark-btn"
+                onclick="toggleDarkMode()">
+
+            🌙 Dark Mode
+
+        </button>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="/completed">
+            <i class="fa-solid fa-circle-check"></i>
+            Completed
+        </a>
+
+        <a href="/remaining">
+            <i class="fa-solid fa-hourglass-half"></i>
+            Remaining
+        </a>
+
+    </div>
+
+    <div class="progress-container">
+
+        <div class="progress-bar"
+             style="width: {{ progress }}%;">
+
+            {{ progress }}% Completed
+
+        </div>
+
+    </div>
+
+    <form action="/add"
+          method="POST">
+
+        <input type="text"
+               name="task"
+               placeholder="Enter your task..."
+               required>
+
+        <input type="datetime-local"
+               name="reminder"
+               required>
+
+        <select name="priority"
+                required>
+
+            <option value="">
+                Select Priority
+            </option>
+
+            <option value="High">
+                🔴 High Priority
+            </option>
+
+            <option value="Medium">
+                🟠 Medium Priority
+            </option>
+
+            <option value="Low">
+                🟢 Low Priority
+            </option>
+
+        </select>
+
+        <button type="submit">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Task
+
+        </button>
+
+    </form>
+
+    {% for task in tasks %}
+
+    <div class="task-card">
+
+        <div class="task-title">
+
+            {{ task[1] }}
+
+        </div>
+
+        <div class="task-info">
+
+            <i class="fa-solid fa-clock"></i>
+
+            Reminder:
+            {{ task[3] }}
+
+        </div>
+
+        <div class="task-info">
+
+            Priority:
+
+            {% if task[4] == "High" %}
+
+            <span class="badge priority-high">
+                High
+            </span>
+
+            {% elif task[4] == "Medium" %}
+
+            <span class="badge priority-medium">
+                Medium
+            </span>
+
+            {% else %}
+
+            <span class="badge priority-low">
+                Low
+            </span>
+
+            {% endif %}
+
+        </div>
+
+        {% if task[2] == "Completed" %}
+
+        <span class="badge completed">
+            Completed
+        </span>
+
+        {% else %}
+
+        <span class="badge pending">
+            Pending
+        </span>
+
+        {% endif %}
+
+        <div class="actions">
+
+            <a class="complete-btn"
+               href="/complete/{{ task[0] }}">
+
+                <i class="fa-solid fa-check"></i>
+
+                Complete
+
+            </a>
+
+            <a class="edit-btn"
+               href="/edit/{{ task[0] }}">
+
+                <i class="fa-solid fa-pen"></i>
+
+                Edit
+
+            </a>
+
+            <a class="delete-btn"
+               href="/delete/{{ task[0] }}"
+               onclick="return confirm('Are you sure you want to delete this task?')">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Delete
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

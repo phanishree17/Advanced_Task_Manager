@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Task</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            background:linear-gradient(135deg,#fc466b,#3f5efb);
+
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        .container{
+
+            width:450px;
+
+            background:rgba(255,255,255,0.15);
+
+            backdrop-filter:blur(15px);
+
+            padding:40px;
+
+            border-radius:20px;
+
+            color:white;
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:25px;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:14px;
+
+            margin-bottom:20px;
+
+            border:none;
+
+            border-radius:12px;
+
+            outline:none;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#00c853;
+
+            color:white;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            transform:scale(1.05);
+        }
+
+        .back{
+
+            display:inline-block;
+
+            margin-top:20px;
+
+            text-decoration:none;
+
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        <i class="fa-solid fa-pen"></i>
+
+        Edit Task
+
+    </h1>
+
+    <form action="/update/{{ task[0] }}"
+          method="POST">
+
+        <input type="text"
+               name="task"
+               value="{{ task[1] }}"
+               required>
+
+        <input type="datetime-local"
+               name="reminder"
+               value="{{ task[3] }}"
+               required>
+
+        <button type="submit">
+
+            Update Task
+
+        </button>
+
+    </form>
+
+    <a href="/" class="back">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back Home
+
+    </a>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

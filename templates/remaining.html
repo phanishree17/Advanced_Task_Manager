@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Remaining Tasks</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body{
+
+            background:linear-gradient(135deg,#ff9966,#ff5e62);
+
+            min-height:100vh;
+
+            padding:40px;
+
+            font-family:'Segoe UI', sans-serif;
+
+            color:white;
+        }
+
+        .container{
+
+            max-width:900px;
+
+            margin:auto;
+
+            background:rgba(255,255,255,0.15);
+
+            backdrop-filter:blur(15px);
+
+            padding:30px;
+
+            border-radius:20px;
+        }
+
+        .header{
+
+            text-align:center;
+
+            margin-bottom:30px;
+        }
+
+        .header h1{
+
+            font-size:42px;
+        }
+
+        .back-btn{
+
+            display:inline-block;
+
+            margin-bottom:25px;
+
+            text-decoration:none;
+
+            color:white;
+
+            background:rgba(255,255,255,0.2);
+
+            padding:12px 18px;
+
+            border-radius:10px;
+        }
+
+        .task-card{
+
+            background:rgba(255,255,255,0.2);
+
+            padding:20px;
+
+            border-radius:15px;
+
+            margin-bottom:20px;
+
+            transition:0.3s;
+        }
+
+        .task-card:hover{
+
+            transform:translateY(-5px);
+        }
+
+        .badge{
+
+            background:#ff9800;
+
+            padding:8px 14px;
+
+            border-radius:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back Home
+
+    </a>
+
+    <div class="header">
+
+        <h1>
+
+            <i class="fa-solid fa-hourglass-half"></i>
+
+            Remaining Tasks
+
+        </h1>
+
+    </div>
+
+    {% for task in tasks %}
+
+    <div class="task-card">
+
+        <h2>{{ task[1] }}</h2>
+
+        <br>
+
+        <p>
+
+            <i class="fa-solid fa-clock"></i>
+
+            Reminder:
+            {{ task[3] }}
+
+        </p>
+
+        <br>
+
+        <span class="badge">
+
+            Pending
+
+        </span>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
